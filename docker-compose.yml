@@ -11,5 +11,30 @@ services:
       - "7777:7777"
     environment:
       - PORT=7777
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://merchant-db:5432/merchant_demo_db
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=postgres
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+    depends_on:
+      - merchant-demo-db
+    networks:
+      - merchant-demo-network
     restart: always
 
+  merchant-demo-db:
+    image: postgres:16
+    container_name: merchant_demo_postgres_container
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: merchant_demo_db
+    volumes:
+      - ../merchant-db:/var/lib/postgresql/data
+    ports:
+      - "5477:5432"
+    networks:
+      - merchant-demo-network
+
+networks:
+  merchant-demo-network:
+    driver: bridge

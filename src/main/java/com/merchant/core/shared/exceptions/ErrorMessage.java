@@ -26,6 +26,21 @@ public enum ErrorMessage {
 
     PERSISTENCE_ERROR(400, "PERSISTENCE_ERROR", "Data integrity error"),
 
+    ORGANIZATION_NOT_FOUND(404, "ORGANIZATION_NOT_FOUND", "Organization not found"),
+    ORGANIZATION_TAX_ID_CONFLICT(409, "ORGANIZATION_TAX_ID_CONFLICT", "Organization with this tax ID already exists"),
+    KYC_NOT_FOUND(404, "KYC_NOT_FOUND", "KYC record not found"),
+    KYC_DOCUMENT_INVALID(400, "KYC_DOCUMENT_INVALID", "Invalid KYC document"),
+    COUNTRY_NOT_SUPPORTED(400, "COUNTRY_NOT_SUPPORTED", "Country code is not supported"),
+    MERCHANT_NOT_FOUND(404, "MERCHANT_NOT_FOUND", "Merchant settings not found"),
+    CONTRACT_NOT_FOUND(404, "CONTRACT_NOT_FOUND", "Contract not found"),
+    CONTRACT_TEMPLATE_NOT_FOUND(404, "CONTRACT_TEMPLATE_NOT_FOUND", "Contract template not found"),
+    SUBSCRIPTION_PLAN_NOT_FOUND(404, "SUBSCRIPTION_PLAN_NOT_FOUND", "Subscription plan not found"),
+    BATCH_NOT_FOUND(404, "BATCH_NOT_FOUND", "Batch not found"),
+    CATEGORY_NOT_FOUND(404, "CATEGORY_NOT_FOUND", "Category not found"),
+    PRODUCT_NOT_FOUND(404, "PRODUCT_NOT_FOUND", "Product not found"),
+    HOLIDAY_NOT_FOUND(404, "HOLIDAY_NOT_FOUND", "Holiday not found"),
+    REMINDER_NOT_FOUND(404, "REMINDER_NOT_FOUND", "Reminder not found"),
+
     ;
 
     private final String message;
